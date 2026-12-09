@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gruče rešitev in Šavsov izrek 5 / Solution clusters and Šavs' Theorem 5</title>
+<style>
+:root{--bg:#f4f6f7;--panel:#fff;--ink:#16212a;--muted:#55656f;--line:#d3dce0;--accent:#0f6e74;--warm:#b4470f;--soft:#e6f1f1;--note:#fff5e6}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1519;--panel:#152027;--ink:#e2ebee;--muted:#93a5ae;--line:#2a3a43;--accent:#4fc1c4;--warm:#ff9b54;--soft:#173539;--note:#33280f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Source Serif 4","Gelasio",Georgia,serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 60px}
+header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+h1{font:700 1.7rem/1.2 "Fira Sans",system-ui,sans-serif;margin:0 0 6px}
+h2{font:600 1.2rem "Fira Sans",system-ui,sans-serif;margin:30px 0 8px;color:var(--accent)}
+h3{font:600 1rem "Fira Sans",system-ui,sans-serif;margin:18px 0 6px}
+.lede{color:var(--muted);max-width:72ch}
+.lang button{font:600 13px "Fira Sans",sans-serif;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:5px 11px;border-radius:5px;cursor:pointer}
+.lang button.on{background:var(--accent);color:var(--panel)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0}
+.key{background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:4px}
+.note{background:var(--note);border-left:4px solid var(--warm);padding:10px 14px;border-radius:4px}
+.tb{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:13px "Fira Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:right;white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+img{max-width:100%;background:#fff;border-radius:6px}
+code{font:13px "DejaVu Sans Mono",monospace;background:var(--soft);padding:1px 4px;border-radius:3px}
+pre{font:12.5px "DejaVu Sans Mono",monospace;background:var(--soft);padding:10px;border-radius:6px;overflow-x:auto}
+[data-en]{display:none} html[lang=en] [data-en]{display:revert} html[lang=en] [data-sl]{display:none}
+.small{font-size:13px;color:var(--muted)}
+</style></head><body><div class="wrap">
+<header>
+ <div>
+  <div class="small">Indexed Combinatorial Spaces · PNP · <span data-sl>december 2026</span><span data-en>December 2026</span></div>
+  <h1><span data-sl>Gruče rešitev in Šavsov izrek 5</span><span data-en>Solution clusters and Šavs' Theorem 5</span></h1>
+  <p class="lede"><span data-sl>Tri meritve na majhnih, natančno preštetih modelih: (A) ali se prostor veljavnih razporeditev v sobe razbije v ločene gruče, ko dodajamo prepovedane pare; (B) koliko dela opravi algoritem iz izreka 5 Klemena Šavsa na naključnih formulah 3-SAT ob pragu; (C) kako ohlapna je meja I(H), ko no-go prostor zapišemo kot formulo.</span><span data-en>Three measurements on small, exactly counted models: (A) whether the space of valid room assignments splits into separate clusters as forbidden pairs are added; (B) how much work the algorithm of Klemen Šavs' Theorem 5 does on random 3-SAT near the threshold; (C) how loose the bound I(H) is when a no-go space is written as a formula.</span></p>
+ </div>
+ <div class="lang"><button id="bsl">SLO</button> <button id="ben">ENG</button></div>
+</header>
+
+<div class="panel key">
+<b><span data-sl>Glavne ugotovitve</span><span data-en>Main findings</span></b>
+<ol>
+<li><span data-sl><b>Ni faze gruč pred koncem.</b> Pri menjavah dveh študentov ostane prostor veljavnih razporeditev ena sama povezana gruča skoraj do konca: razpade šele, ko ostane le še nekaj deset rešitev (n = 12 pri k ≈ 14–16, n = 16 pri k ≈ 36–40). Prag k ≈ n/2 iz prejšnje študije je lastnost grafa konfliktov, ne prostora rešitev.</span><span data-en><b>No cluster phase before the end.</b> Under swaps of two students the valid assignments stay one connected cluster almost to the end: the space breaks up only when a few dozen solutions remain (n = 12 at k ≈ 14–16, n = 16 at k ≈ 36–40). The k ≈ n/2 threshold from the earlier study is a property of the conflict graph, not of the solution space.</span></li>
+<li><span data-sl><b>Izrek 5 je pravilen, a eksponenten ob pragu.</b> Meja I(H) raste kot ≈ 2<sup>0,73n</sup> pri α = 4,26, dejansko delo pa kot ≈ 2<sup>0,38–0,58n</sup> (odvisno od vrstnega reda in n). Vrstni red po stopnji je vedno najboljši.</span><span data-en><b>Theorem 5 is correct but exponential near the threshold.</b> The bound I(H) grows like ≈ 2<sup>0.73n</sup> at α = 4.26, the actual work like ≈ 2<sup>0.38–0.58n</sup> (depending on order and n). Ordering by degree is always best.</span></li>
+<li><span data-sl><b>Meja je za no-go formule zelo ohlapna</b> in postaja ohlapnejša z več konflikti: pri n = 12 je I(H)/Z od 2<sup>8</sup> (k = 0) do 2<sup>16</sup> (k = 20).</span><span data-en><b>The bound is very loose for no-go formulas</b> and gets looser with more conflicts: for n = 12, I(H)/Z rises from 2<sup>8</sup> (k = 0) to 2<sup>16</sup> (k = 20).</span></li>
+</ol></div>
+
+<h2>A · <span data-sl>Gruče rešitev v no-go prostoru</span><span data-en>Solution clusters in the no-go space</span></h2>
+<div class="panel">
+<p><span data-sl><b>Model.</b> n študentov v n/4 neoznačenih sob po 4. Vozlišča grafa so veljavne razporeditve (noben prepovedan par v isti sobi). Dve razporeditvi sta soseda, če se razlikujeta za <i>eno zamenjavo dveh študentov</i> iz različnih sob. Gruča je povezana komponenta tega grafa. Vse razporeditve smo našteli (n = 12: 5 775, n = 16: 2 627 625) in komponente določili z unijo-najdi. Za vsak k smo vzeli 20 (n = 12) oziroma 6 (n = 16) naključnih množic prepovedanih parov.</span><span data-en><b>Model.</b> n students in n/4 unlabeled rooms of 4. Graph vertices are valid assignments (no forbidden pair in a room). Two assignments are neighbours if they differ by <i>one swap of two students</i> in different rooms. A cluster is a connected component. All assignments were enumerated (n = 12: 5,775; n = 16: 2,627,625) and components found with union-find. For each k we drew 20 (n = 12) or 6 (n = 16) random sets of forbidden pairs.</span></p>
+<img src="data:image/png;base64,%%FIG_A%%" alt="M, clusters and giant share against k">
+<h3>n = 12</h3><div class="tb">%%TAB_A12%%</div>
+<h3>n = 16</h3><div class="tb">%%TAB_A16%%</div>
+<p class="note"><span data-sl><b>Razlaga.</b> Menjava dveh študentov je močna poteza: vsaka razporeditev ima 96 sosedov (n = 16), zato je graf zelo povezan. Razpad nastopi šele v območju, kjer je rešitev malo in so med seboj oddaljene. To je drugače kot pri naključnem 3-SAT s potezo »obrni en bit«, kjer se gruče pojavijo precej pred pragom rešljivosti. Za kvantni del to pomeni: na teh prostorih ni ovire med gručami, ki bi jo moral kvantni sprehod preskočiti, dokler je rešitev veliko. Zanimivo območje je samo zadnjih nekaj deset rešitev.</span><span data-en><b>Interpretation.</b> Swapping two students is a strong move: each assignment has 96 neighbours (n = 16), so the graph is highly connected. Fragmentation appears only where solutions are few and far apart. This differs from random 3-SAT with single bit flips, where clusters appear well before the satisfiability threshold. For the quantum part this means that while solutions are plentiful there is no barrier between clusters for a quantum walk to cross. Only the last few dozen solutions are an interesting regime.</span></p>
+</div>
+
+<h2>B · <span data-sl>Šavsov izrek 5 na naključnih formulah 3-SAT</span><span data-en>Šavs' Theorem 5 on random 3-SAT</span></h2>
+<div class="panel">
+<p><span data-sl><b>Izrek</b> (KlemenS1.pdf, str. 5, razdelek 6.1; slovensko KlemenS1SI.pdf, str. 5): iskanje v globino doda bite po vrsti in klavzulo preveri pri njeni zadnji spremenljivki; število preživelih predpon na vsaki ravni je ≤ I(H), število neodvisnih množic hipergrafa klavzul. <b>Meritev:</b> n = 20–60, m = α·n klavzul z naključnimi predznaki, 5 formul na točko. I(H) smo prešteli natančno do n = 40. Delo (vsota preživelih predpon) smo izmerili za tri vrstne rede: naravni (naključne oznake), po stopnji (padajoče) in požrešno majhen rez. Posamezen zagon je bil omejen na 120 s; pri α = 3,5 in n = 56–60 so zato najtežje formule izpadle in sta ti točki nekoliko podcenjeni.</span><span data-en><b>Theorem</b> (KlemenS1.pdf, p. 5, Section 6.1; Slovenian KlemenS1SI.pdf, p. 5): a depth-first search adds bits in order and checks each clause at its last variable; the number of surviving prefixes at every level is ≤ I(H), the number of independent sets of the clause hypergraph. <b>Measurement:</b> n = 20–60, m = α·n clauses with random signs, 5 formulas per point. I(H) was counted exactly up to n = 40. Work (sum of surviving prefixes) was measured for three orders: natural (random labels), by degree (descending) and greedy small cut. Each run was capped at 120 s; at α = 3.5 and n = 56–60 the hardest formulas therefore dropped out and those points are slightly underestimated.</span></p>
+<img src="data:image/png;base64,%%FIG_B%%" alt="log2 I(H)/n and log2 work/n against n">
+<div class="tb">%%TAB_B%%</div>
+<p class="note"><span data-sl><b>Razlaga.</b> Eksponent meje log₂I(H)/n je skoraj neodvisen od n (≈ 0,71–0,76, odvisno od α), torej je meja eksponentna. Dejansko delo je precej manjše in njegov eksponent z n počasi pada, a ostane daleč nad nič. To je pričakovano obnašanje iskanja v globino. Polinomski čas bi zahteval, da eksponent pade na 0. Izrek 5 je torej uporaben na družinah z majhnim I(H) (goste formule, malo manjkajočih trojic), ne pa ob pragu 4,26.</span><span data-en><b>Interpretation.</b> The bound exponent log₂I(H)/n is almost independent of n (≈ 0.71–0.76 depending on α), so the bound is exponential. Actual work is much smaller and its exponent decreases slowly with n, but stays well above zero. This is the expected behaviour of depth-first search. Polynomial time would require the exponent to fall to 0. Theorem 5 is therefore useful for families with small I(H) (dense formulas, few missing triples), not near the 4.26 threshold.</span></p>
+</div>
+
+<h2>C · <span data-sl>No-go prostor kot formula: Z proti I(H)</span><span data-en>No-go space as a formula: Z versus I(H)</span></h2>
+<div class="panel">
+<p><span data-sl><b>Zapis.</b> Spremenljivke x<sub>s,r</sub> (študent s v sobi r). Klavzule: vsak študent v vsaj eni sobi (širina R), v največ eni (dvojiške), največ 4 v sobi (širina 5 na vsaki peterici), prepovedan par ne v isti sobi (¬x<sub>a,r</sub> ∨ ¬x<sub>b,r</sub>). Izrek 4 velja za poljubne širine klavzul. Neodvisna množica tega hipergrafa je natanko <i>delna</i> razporeditev: vsak študent je nerazporejen ali v eni sobi, sobe imajo ≤ 4, prepovedan par ni skupaj. Z je število popolnih razporeditev v oštevilčene sobe.</span><span data-en><b>Encoding.</b> Variables x<sub>s,r</sub> (student s in room r). Clauses: each student in at least one room (width R), in at most one (binary), at most 4 per room (width 5 on every 5-subset), no forbidden pair in a room (¬x<sub>a,r</sub> ∨ ¬x<sub>b,r</sub>). Theorem 4 holds for any clause widths. An independent set of this hypergraph is exactly a <i>partial</i> assignment: each student unplaced or in one room, rooms hold ≤ 4, no forbidden pair together. Z is the number of complete assignments to numbered rooms.</span></p>
+<img src="data:image/png;base64,%%FIG_C%%" alt="Z and I(H) against k">
+<div class="tb">%%TAB_C%%</div>
+<p class="note"><span data-sl><b>Razlaga.</b> Široke klavzule »vsaj ena soba« skoraj ne omejujejo neodvisnih množic, zato I(H) šteje vse delne razporeditve. Ko k raste, Z pade hitreje kot I(H) in razmerje se poveča s 2<sup>8</sup> na 2<sup>16</sup>. Za strukturirane prostore z razporejanjem je zato najin natančni števec (vključitev–izključitev, profil blokov) precej močnejše orodje kot splošna meja I(H).</span><span data-en><b>Interpretation.</b> The wide “at least one room” clauses barely restrict independent sets, so I(H) counts all partial assignments. As k grows, Z falls faster than I(H) and the ratio grows from 2<sup>8</sup> to 2<sup>16</sup>. For structured assignment spaces our exact counter (inclusion–exclusion, block profile) is therefore a much stronger tool than the general bound I(H).</span></p>
+</div>
+
+<h2><span data-sl>Sklep in naslednji koraki</span><span data-en>Conclusion and next steps</span></h2>
+<div class="panel">
+<ul>
+<li><span data-sl>Hipoteza »razpad gruč pri k ≈ n/2« je za te prostore <b>zavrnjena</b>: razpad nastopi šele tik pred mejo rešljivosti. To je merljiv, nov podatek o strukturi no-go prostorov.</span><span data-en>The hypothesis “clusters break up at k ≈ n/2” is <b>rejected</b> for these spaces: fragmentation appears only just before the satisfiability edge. This is a measurable new fact about the structure of no-go spaces.</span></li>
+<li><span data-sl>Za večje n (20, 24, …) popolno naštevanje ni več mogoče (n = 20 ima 2,4·10⁹ razporeditev). Naslednji korak je vzorčenje z verigami Markova in merjenje časa mešanja ter spektralne vrzeli sprehoda.</span><span data-en>For larger n (20, 24, …) full enumeration is no longer possible (n = 20 has 2.4·10⁹ assignments). The next step is Markov-chain sampling with measured mixing time and spectral gap of the walk.</span></li>
+<li><span data-sl>Kvantni del: primerjava klasičnega in kvantnega sprehoda (čas zadetka) na majhnih grafih iz poskusa A v zadnjem območju z več gručami, kjer je primerjava smiselna.</span><span data-en>Quantum part: compare classical and quantum walks (hitting time) on the small graphs of experiment A in the final multi-cluster regime, where the comparison is meaningful.</span></li>
+<li><span data-sl>Izrek 5: meritve podpirajo Šavsovo lastno oceno, da je splošna hipoteza H odprta. Najboljši praktični dobiček prinese vrstni red spremenljivk po stopnji.</span><span data-en>Theorem 5: the measurements support Šavs' own assessment that the general Hypothesis H is open. The best practical gain comes from ordering variables by degree.</span></li>
+</ul></div>
+
+<h2><span data-sl>Ponovitev</span><span data-en>Reproduce</span></h2>
+<div class="panel">
+<pre>gcc -O2 -o gruce gruce.c          # A:  ./gruce n k seed
+gcc -O2 -o izrek5 izrek5.c -lm    # B:  ./izrek5 n alpha seed [x = skip I(H)]
+gcc -O2 -o nogo_IH nogo_IH.c      # C:  ./nogo_IH n k seed
+python3 build_report.py .         # this page + gruce_izrek5_rezultati.json</pre>
+<p class="small"><span data-sl>Vse številke na tej strani so izračunane s temi programi; surovi izhodi so v datotekah g12.txt, g16.txt, t5a–t5c.txt in nih.txt. Avtorja: Marko Valant in Claude (Anthropic).</span><span data-en>All numbers on this page were computed with these programs; raw outputs are in g12.txt, g16.txt, t5a–t5c.txt and nih.txt. Authors: Marko Valant and Claude (Anthropic).</span></p>
+</div>
+</div>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search).get("lang"), s=null;
+  try{ s=localStorage.getItem("lang"); }catch(e){}
+  function set(l){ document.documentElement.lang=l; document.getElementById("bsl").className=l==="sl"?"on":""; document.getElementById("ben").className=l==="en"?"on":""; try{ localStorage.setItem("lang",l); }catch(e){} }
+  set(p==="en"||p==="sl"?p:(s||"sl"));
+  document.getElementById("bsl").onclick=function(){set("sl")}; document.getElementById("ben").onclick=function(){set("en")};
+})();
+</script>
+</body></html>

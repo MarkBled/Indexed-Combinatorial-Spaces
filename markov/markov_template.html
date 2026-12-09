@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verige Markova in kvantni sprehod / Markov chains and quantum walks</title>
+<style>
+:root{--bg:#f4f6f7;--panel:#fff;--ink:#16212a;--muted:#55656f;--line:#d3dce0;--accent:#0f6e74;--warm:#b4470f;--soft:#e6f1f1;--note:#fff5e6}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1519;--panel:#152027;--ink:#e2ebee;--muted:#93a5ae;--line:#2a3a43;--accent:#4fc1c4;--warm:#ff9b54;--soft:#173539;--note:#33280f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Source Serif 4","Gelasio",Georgia,serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 60px}
+header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+h1{font:700 1.7rem/1.2 "Fira Sans",system-ui,sans-serif;margin:0 0 6px}
+h2{font:600 1.2rem "Fira Sans",system-ui,sans-serif;margin:30px 0 8px;color:var(--accent)}
+h3{font:600 1rem "Fira Sans",system-ui,sans-serif;margin:18px 0 6px}
+.lede{color:var(--muted);max-width:72ch}
+.lang button{font:600 13px "Fira Sans",sans-serif;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:5px 11px;border-radius:5px;cursor:pointer}
+.lang button.on{background:var(--accent);color:var(--panel)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0}
+.key{background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:4px}
+.note{background:var(--note);border-left:4px solid var(--warm);padding:10px 14px;border-radius:4px}
+.tb{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:13px "Fira Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:right;white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+img{max-width:100%;background:#fff;border-radius:6px}
+code{font:13px "DejaVu Sans Mono",monospace;background:var(--soft);padding:1px 4px;border-radius:3px}
+pre{font:12.5px "DejaVu Sans Mono",monospace;background:var(--soft);padding:10px;border-radius:6px;overflow-x:auto}
+[data-en]{display:none} html[lang=en] [data-en]{display:revert} html[lang=en] [data-sl]{display:none}
+.small{font-size:13px;color:var(--muted)}
+</style></head><body><div class="wrap">
+<header>
+ <div>
+  <div class="small">Indexed Combinatorial Spaces · PNP · <span data-sl>december 2026</span><span data-en>December 2026</span></div>
+  <h1><span data-sl>Verige Markova in kvantni sprehod po no-go prostorih</span><span data-en>Markov chains and quantum walks on no-go spaces</span></h1>
+  <p class="lede"><span data-sl>Nadaljevanje študije gruč. (1) Vzorčenje veljavnih razporeditev z verigo Markova za n = 16–32, kjer popolno naštevanje ni več mogoče. (2) Natančna spektralna vrzel sprehoda za n = 12 in 16 kot preverba. (3) Iskanje ene označene razporeditve: klasični proti kvantnemu sprehodu.</span><span data-en>A continuation of the cluster study. (1) Sampling valid assignments with a Markov chain for n = 16–32, where full enumeration is no longer possible. (2) The exact spectral gap of the walk for n = 12 and 16 as a check. (3) Searching for one marked assignment: classical versus quantum walk.</span></p>
+ </div>
+ <div class="lang"><button id="bsl">SLO</button> <button id="ben">ENG</button></div>
+</header>
+
+<div class="panel key">
+<b><span data-sl>Glavne ugotovitve</span><span data-en>Main findings</span></b>
+<ol>
+<li><span data-sl><b>Mešanje se upočasni šele blizu meje rešljivosti.</b> Pri k ≈ n, kar je že dvakrat več kot n/2, se veriga premeša v 2–5 preletih, nato čas počasi raste z gostoto konfliktov. Strmo naraste (na stotine preletov) in verige se ujamejo v gruče šele pri deležu prepovedanih parov okoli 0,33 (n = 16), 0,37 (n = 20), 0,42 (n = 24) in okoli 0,45 (n = 32).</span><span data-en><b>Mixing slows down only near the satisfiability edge.</b> At k ≈ n, already twice n/2, the chain decorrelates in 2–5 sweeps, and the time then grows slowly with conflict density. It rises steeply (hundreds of sweeps) and chains get trapped in clusters only at a forbidden-pair fraction of about 0.33 (n = 16), 0.37 (n = 20), 0.42 (n = 24) and about 0.45 (n = 32).</span></li>
+<li><span data-sl><b>Natančna spektralna vrzel potrdi meritev verige.</b> Pri n = 16 relaksacijski čas naraste od 12 preletov (k = 28) do 150 (k = 40), tik preden prostor razpade na gruče. Pri k = 28 se natančni čas (11,8) in izmerjeni čas verige (11,7) skoraj ujemata.</span><span data-en><b>The exact spectral gap confirms the chain measurement.</b> For n = 16 the relaxation time rises from 12 sweeps (k = 28) to 150 (k = 40), just before the space breaks into clusters. At k = 28 the exact time (11.8) and the chain's measured time (11.7) nearly coincide.</span></li>
+<li><span data-sl><b>Kvantni sprehod je hitrejši, prednost pa se ob gručah zmanjša.</b> Iskanje ene razporeditve stane klasično ≈ M, kvantno ≈ 2–8·√M. Prednost je največja v povezanem prostoru (do ≈ 7-krat pri n = 12, ≈ 5-krat pri n = 16) in pade proti 1, ko se prostor razbije v gruče.</span><span data-en><b>The quantum walk is faster, but its advantage shrinks where clusters form.</b> Finding one assignment costs ≈ M classically and ≈ 2–8·√M quantumly. The advantage is largest in the connected space (up to ≈ 7× for n = 12, ≈ 5× for n = 16) and falls towards 1 once the space splits into clusters.</span></li>
+</ol></div>
+
+<h2>1 · <span data-sl>Veriga Markova za n = 16–32</span><span data-en>Markov chain for n = 16–32</span></h2>
+<div class="panel">
+<p><span data-sl><b>Postopek.</b> Prepovedani pari so izžrebani enako kot v študiji gruč (isti seme). Vsaka od 16 verig najprej poišče veljavno izhodišče z ohlajanjem na energiji »število prepovedanih parov v sobah«. Nato teče enakomerna veriga Metropolis: predlaga naključno menjavo dveh študentov iz različnih sob in jo sprejme natanko tedaj, ko ostane razporeditev veljavna. Ker je predlog simetričen, je stacionarna porazdelitev enakomerna po vsaki gruči. Merimo prekrivanje q(t) z izhodiščem (delež parov, ki so bili skupaj v sobi in so še vedno). <b>t_decor</b> je čas, ko q(t) pade na 10 % razdalje do prekrivanja med neodvisnimi verigami q_inter. <b>Vrzel q</b> = q na koncu − q_inter: če je opazno večja od 0, verige ostanejo v svojih gručah. Vsaka točka je 6 naključnih primerov, 3 000 preletov (en prelet = n predlogov).</span><span data-en><b>Method.</b> Forbidden pairs are drawn exactly as in the cluster study (same seeds). Each of 16 chains first finds a valid start by annealing on the energy “number of forbidden pairs in rooms”. Then a uniform Metropolis chain runs: it proposes a random swap of two students in different rooms and accepts it exactly when the assignment stays valid. The proposal is symmetric, so the stationary distribution is uniform on each cluster. We measure the overlap q(t) with the start (the fraction of co-room pairs still together). <b>t_decor</b> is the time when q(t) falls to 10% of its distance to the overlap between independent chains, q_inter. <b>q gap</b> = final q − q_inter: clearly above 0 means the chains stay in their clusters. Each point is 6 random instances, 3,000 sweeps (one sweep = n proposals).</span></p>
+<img src="data:image/png;base64,%%FIG1%%" alt="decorrelation time and q gap against k/pairs">
+<div class="tb">%%TAB_MC%%</div>
+<p class="note"><span data-sl><b>Razlaga.</b> Zaradi omejenega časa ohlajanja »začetek ni najden« ne dokazuje, da rešitev ni. Pri n = 16 in velikem k je to večinoma res tako (natančni števec), pri n = 20 pa so lahko nekatere rešljive formule izpadle. Meja, kjer verige obtičijo, se z večanjem n premika k večjim deležem prepovedanih parov. Že pri k ≈ n, kar je dvakrat več od praga n/2, se vse verige premešajo v nekaj preletih.</span><span data-en><b>Interpretation.</b> Annealing has a time limit, so “start not found” does not prove that no solution exists. For n = 16 at large k it mostly is true (exact counter), but for n = 20 some satisfiable instances may have dropped out. The point where chains get stuck moves to larger forbidden-pair fractions as n grows. Already at k ≈ n, twice the n/2 threshold, all chains mix within a few sweeps.</span></p>
+</div>
+
+<h2>2 · <span data-sl>Natančna spektralna vrzel (n = 12, 16)</span><span data-en>Exact spectral gap (n = 12, 16)</span></h2>
+<div class="panel">
+<p><span data-sl>Za vse primere z M ≤ 8 000 smo zgradili celoten graf menjav. Izračunali smo λ₁, najmanjšo neničelno lastno vrednost Laplaceove matrike največje gruče. Veriga iz 1. dela izbere par z verjetnostjo 2/n², zato je njen relaksacijski čas v preletih t_relax = n / (2λ₁).</span><span data-en>For every instance with M ≤ 8,000 we built the full swap graph. We computed λ₁, the smallest non-zero eigenvalue of the Laplacian of the largest cluster. The chain of part 1 picks a pair with probability 2/n², so its relaxation time in sweeps is t_relax = n / (2λ₁).</span></p>
+<img src="data:image/png;base64,%%FIG2%%" alt="exact relaxation time against k">
+</div>
+
+<h2>3 · <span data-sl>Iskanje: klasični proti kvantnemu sprehodu</span><span data-en>Search: classical versus quantum walk</span></h2>
+<div class="panel">
+<p><span data-sl><b>Naloga.</b> Med M veljavnimi razporeditvami najdi eno vnaprej označeno (3 naključne tarče na primer). <b>Klasično:</b> sprehod v zveznem času z generatorjem L/d_max (največ en skok na enoto časa), začetek enakomeren, tarča vpija. <b>Kvantno:</b> Childs–Goldstoneov sprehod H = γL/d_max − |w⟩⟨w| iz enakomerne superpozicije, γ optimiziran. <b>Cena</b> = min<sub>t</sub> (t+1)/P(t), pričakovani čas, če postopek ponavljamo do uspeha. Naključno ugibanje stane M. Kodo smo preverili na znanih grafih: poln graf (M = 400) da kvantno ceno 28,8 ≈ 1,4·√M, hiperkocka (M = 512) 46 ≈ 2·√M, kolobar (M = 400) pa nobene pospešitve, kar se sklada z literaturo.</span><span data-en><b>Task.</b> Among M valid assignments, find one marked in advance (3 random targets per instance). <b>Classical:</b> continuous-time walk with generator L/d_max (at most one hop per unit time), uniform start, absorbing target. <b>Quantum:</b> Childs–Goldstone walk H = γL/d_max − |w⟩⟨w| from the uniform superposition, γ optimized. <b>Cost</b> = min<sub>t</sub> (t+1)/P(t), the expected time when the procedure is repeated until it succeeds. Random guessing costs M. The code was checked on known graphs: the complete graph (M = 400) gives a quantum cost of 28.8 ≈ 1.4·√M, the hypercube (M = 512) 46 ≈ 2·√M, and the ring (M = 400) no speed-up, as in the literature.</span></p>
+<img src="data:image/png;base64,%%FIG3%%" alt="search cost against M and classical/quantum ratio against k">
+<div class="tb">%%TAB_EX%%</div>
+<p class="note"><span data-sl><b>Razlaga in omejitve.</b> Klasični sprehod nikoli ne premaga naključnega ugibanja (cena ≈ M), kvantni pa doseže ≈ 2–8·√M. Prednost se zmanjšuje proti meji, kjer se pojavijo ozka grla in gruče. Kvantni sprehod potrebuje dober, »razširjajoč« graf, ozka grla pa ga upočasnijo enako kot klasičnega. Pomembna omejitev: oba postopka začneta v enakomerni porazdelitvi oziroma superpoziciji <i>veljavnih</i> razporeditev. Priprava te superpozicije je sama po sebi težka naloga (kvantno vzorčenje), ki ni všteta v ceno. Merimo torej hitrost iskanja <i>znotraj</i> prostora rešitev, ne hitrosti reševanja problema od začetka.</span><span data-en><b>Interpretation and limits.</b> The classical walk never beats random guessing (cost ≈ M), while the quantum walk reaches ≈ 2–8·√M. The advantage shrinks towards the edge, where bottlenecks and clusters appear. A quantum walk needs a good, “expanding” graph, and bottlenecks slow it down just as they slow the classical walk. An important limit: both procedures start from the uniform distribution or superposition over <i>valid</i> assignments. Preparing that superposition is itself a hard task (quantum sampling) and is not included in the cost. We therefore measure search speed <i>inside</i> the solution space, not the speed of solving the problem from scratch.</span></p>
+</div>
+
+<h2><span data-sl>Sklep</span><span data-en>Conclusion</span></h2>
+<div class="panel"><ul>
+<li><span data-sl>Za no-go prostore z menjavami velja enotna slika: dolgo dobro povezan prostor, nato ozko območje počasnega mešanja in gruč tik pred mejo rešljivosti. Prag k ≈ n/2 ni prag prostora rešitev.</span><span data-en>No-go spaces with swap moves show one consistent picture: a long, well-connected regime, then a narrow band of slow mixing and clusters just before the satisfiability edge. k ≈ n/2 is not a threshold of the solution space.</span></li>
+<li><span data-sl>Kvantni sprehod da kvadratno prednost pri iskanju znotraj povezanega prostora, kjer pa je že klasično vzorčenje lahko. V težkem območju z gručami se prednost zmanjša. To se sklada z znanimi ovirami, kot je lastnost vrzeli v prekrivanju.</span><span data-en>The quantum walk gives a quadratic advantage for search inside the connected space, where classical sampling is already easy. In the hard, clustered band the advantage shrinks. This agrees with known barriers such as the overlap gap property.</span></li>
+<li><span data-sl>Naslednji korak: kvantni sprehod z ohlajanjem (prepovedi dodajamo postopoma) za n = 16–20 in merjenje najmanjše energijske vrzeli na poti, kar je adiabatski analog zgornje meritve.</span><span data-en>Next step: an annealed quantum walk (forbidden pairs added gradually) for n = 16–20, measuring the minimum energy gap along the path, the adiabatic analogue of the measurement above.</span></li>
+</ul></div>
+
+<h2><span data-sl>Ponovitev</span><span data-en>Reproduce</span></h2>
+<div class="panel">
+<pre>gcc -O2 -o mcmc mcmc.c -lm          # ./mcmc n k seed chains sweeps > m_n_k_seed.out
+gcc -O2 -o dumpF dumpF.c            # forbidden pairs for (n, k, seed), as in gruce.c
+python3 spekter_hod.py ./dumpF spekter.json   # exact gap + classical/quantum search
+python3 analiza_mcmc.py raw         # -> mcmc_povzetek.json
+python3 build_markov.py .           # this page</pre>
+<p class="small"><span data-sl>Surovi izhodi verig so v raw_mcmc.zip (324 datotek; razpakiraj v mapo raw/). Avtorja: Marko Valant in Claude (Anthropic).</span><span data-en>Raw chain outputs are in raw_mcmc.zip (324 files; unzip into raw/). Authors: Marko Valant and Claude (Anthropic).</span></p>
+</div>
+</div>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search).get("lang"), s=null;
+  try{ s=localStorage.getItem("lang"); }catch(e){}
+  function set(l){ document.documentElement.lang=l; document.getElementById("bsl").className=l==="sl"?"on":""; document.getElementById("ben").className=l==="en"?"on":""; try{ localStorage.setItem("lang",l); }catch(e){} }
+  set(p==="en"||p==="sl"?p:(s||"sl"));
+  document.getElementById("bsl").onclick=function(){set("sl")}; document.getElementById("ben").onclick=function(){set("en")};
+})();
+</script>
+</body></html>

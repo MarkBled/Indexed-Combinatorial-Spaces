@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adiabatno kvantno ohlajanje / Adiabatic quantum annealing</title>
+<style>
+:root{--bg:#f4f6f7;--panel:#fff;--ink:#16212a;--muted:#55656f;--line:#d3dce0;--accent:#0f6e74;--warm:#b4470f;--soft:#e6f1f1;--note:#fff5e6}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1519;--panel:#152027;--ink:#e2ebee;--muted:#93a5ae;--line:#2a3a43;--accent:#4fc1c4;--warm:#ff9b54;--soft:#173539;--note:#33280f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Source Serif 4","Gelasio",Georgia,serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 60px}
+header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+h1{font:700 1.7rem/1.2 "Fira Sans",system-ui,sans-serif;margin:0 0 6px}
+h2{font:600 1.2rem "Fira Sans",system-ui,sans-serif;margin:30px 0 8px;color:var(--accent)}
+h3{font:600 1rem "Fira Sans",system-ui,sans-serif;margin:18px 0 6px}
+.lede{color:var(--muted);max-width:72ch}
+.lang button{font:600 13px "Fira Sans",sans-serif;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:5px 11px;border-radius:5px;cursor:pointer}
+.lang button.on{background:var(--accent);color:var(--panel)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0}
+.key{background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:4px}
+.note{background:var(--note);border-left:4px solid var(--warm);padding:10px 14px;border-radius:4px}
+.tb{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:13px "Fira Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:right;white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+img{max-width:100%;background:#fff;border-radius:6px}
+code{font:13px "DejaVu Sans Mono",monospace;background:var(--soft);padding:1px 4px;border-radius:3px}
+pre{font:12.5px "DejaVu Sans Mono",monospace;background:var(--soft);padding:10px;border-radius:6px;overflow-x:auto}
+[data-en]{display:none} html[lang=en] [data-en]{display:revert} html[lang=en] [data-sl]{display:none}
+.small{font-size:13px;color:var(--muted)}
+</style></head><body><div class="wrap">
+<header>
+ <div>
+  <div class="small">Indexed Combinatorial Spaces · PNP · <span data-sl>december 2026</span><span data-en>December 2026</span></div>
+  <h1><span data-sl>Adiabatno kvantno ohlajanje no-go prostorov</span><span data-en>Adiabatic quantum annealing of no-go spaces</span></h1>
+  <p class="lede"><span data-sl>Zadnji korak študije gruč: prepovedi vklapljamo postopoma v kvantnem sistemu in merimo, kje se energijska vrzel zapre in koliko časa potrebuje adiabatni postopek, da najde veljavno razporeditev. Primerjava s klasičnim ohlajanjem, naključnim ugibanjem in Groverjevo mejo.</span><span data-en>The last step of the cluster study: forbidden pairs are switched on gradually in a quantum system, and we measure where the energy gap closes and how long the adiabatic procedure needs to find a valid assignment. Compared with classical annealing, random guessing and the Grover bound.</span></p>
+ </div>
+ <div class="lang"><button id="bsl">SLO</button> <button id="ben">ENG</button></div>
+</header>
+
+<div class="panel key">
+<b><span data-sl>Glavne ugotovitve</span><span data-en>Main findings</span></b>
+<ol>
+<li><span data-sl><b>Vrzel se ne zapre na meji gruč, ampak sledi številu rešitev.</b> Najmanjša vrzel pada gladko z razmerjem N/M (od ≈ 0,2–0,26 pri M ≈ 30–40 do 0,06 pri M = 1, n = 12). Nastopi zgodaj v postopku (s ≈ 0,19–0,29), ne na koncu.</span><span data-en><b>The gap does not close at the cluster edge; it follows the number of solutions.</b> The minimum gap falls smoothly with N/M (from ≈ 0.2–0.26 at M ≈ 30–40 to 0.06 at M = 1, n = 12). It occurs early in the sweep (s ≈ 0.19–0.29), not at the end.</span></li>
+<li><span data-sl><b>Z linearnim urnikom kvantno ohlajanje ni boljše od klasičnega.</b> Potreben čas raste kot ≈ 7/Δ², torej skoraj linearno z N/M. Cena je enakega reda kot pri klasičnem ohlajanju na isti energiji.</span><span data-en><b>With a linear schedule, quantum annealing is no better than classical annealing.</b> The required time grows like ≈ 7/Δ², i.e. almost linearly with N/M. The cost is of the same order as classical annealing on the same energy.</span></li>
+<li><span data-sl><b>S prilagojenim urnikom (počasi tam, kjer je vrzel majhna) cena pade za 4–7-krat</b> v najtežjem območju: pri M = 1–2 je okoli 70–95 namesto 360–670. To je približno 2-krat Groverjeva meja. Pogoj: krivuljo vrzeli moramo poznati vnaprej, kar v praksi ni samoumevno.</span><span data-en><b>With an adapted schedule (slow where the gap is small) the cost drops 4–7-fold</b> in the hardest regime: about 70–95 instead of 360–670 at M = 1–2. That is roughly twice the Grover bound. Condition: the gap curve must be known in advance, which in practice is not a given.</span></li>
+</ol></div>
+
+<h2>1 · <span data-sl>Model</span><span data-en>Model</span></h2>
+<div class="panel">
+<p><span data-sl>Prostor stanj so <b>vse</b> razporeditve n študentov v neoznačene sobe po 4 (n = 8: N = 35, n = 12: N = 5 775), torej najin celoten indeksni prostor.</span><span data-en>The state space is <b>all</b> assignments of n students to unlabeled rooms of 4 (n = 8: N = 35, n = 12: N = 5,775), i.e. our entire index space.</span></p>
+<p style="text-align:center;font-size:17px">H(s) = (1 − s) · L/d + s · E, &nbsp;&nbsp; s = t / T</p>
+<ul>
+<li><span data-sl><b>L/d</b>: normirana Laplaceova matrika grafa menjav (vsaka razporeditev ima d sosedov: 16 pri n = 8, 48 pri n = 12). Njeno osnovno stanje je enakomerna superpozicija vseh indeksov, ki jo je lahko pripraviti.</span><span data-en><b>L/d</b>: normalized Laplacian of the swap graph (every assignment has d neighbours: 16 for n = 8, 48 for n = 12). Its ground state is the uniform superposition of all indices, which is easy to prepare.</span></li>
+<li><span data-sl><b>E</b>: diagonalna energija, število prepovedanih parov v istih sobah. E = 0 natanko na veljavnih razporeditvah. Večanje s pomeni postopno vklapljanje prepovedi.</span><span data-en><b>E</b>: diagonal energy, the number of forbidden pairs sharing a room. E = 0 exactly on valid assignments. Increasing s switches the prohibitions on gradually.</span></li>
+<li><span data-sl>Prepovedani pari so izžrebani enako kot v študiji gruč (isti seme), zato so primeri neposredno primerljivi.</span><span data-en>Forbidden pairs are drawn exactly as in the cluster study (same seeds), so instances are directly comparable.</span></li>
+</ul>
+<p><span data-sl><b>Merimo:</b> (a) <b>Δ<sub>min</sub></b> = min<sub>s</sub>(E<sub>M</sub> − E<sub>0</sub>). Ravni se ne križajo, zato M najnižjih stanj konča na veljavnih razporeditvah, škodljiv je le prehod na raven M ali višje. (b) <b>T90</b>: najmanjši T iz {1, 2, 4, …, 4096}, pri katerem je verjetnost, da končamo na veljavni razporeditvi, vsaj 0,9. (c) <b>cena</b> = min<sub>T</sub> T / P(T), pričakovani čas s ponavljanjem. Klasično ohlajanje uporablja isto energijo in iste menjave, cena je v predlogih menjav (prelet × n). Obe meri imata največ en preskok na enoto časa.</span><span data-en><b>Measured:</b> (a) <b>Δ<sub>min</sub></b> = min<sub>s</sub>(E<sub>M</sub> − E<sub>0</sub>). Levels do not cross, so the M lowest states end on valid assignments, and only a transition to level M or higher is harmful. (b) <b>T90</b>: smallest T in {1, 2, 4, …, 4096} with probability at least 0.9 of ending on a valid assignment. (c) <b>cost</b> = min<sub>T</sub> T / P(T), the expected time with restarts. Classical annealing uses the same energy and the same swaps; its cost is counted in proposed swaps (sweeps × n). Both measures allow at most one hop per unit time.</span></p>
+</div>
+
+<h2>2 · <span data-sl>Energijska vrzel</span><span data-en>Energy gap</span></h2>
+<div class="panel">
+<img src="data:image/png;base64,%%FIG1%%" alt="gap curves for n = 12">
+<p><span data-sl>Krivulje vrzeli za vse primere n = 12 z M ≤ 40. Ozko grlo je vedno v prvi tretjini postopka, ko prepovedi začnejo prevladati nad mešanjem. Z manj rešitvami postane globlje in nekoliko zgodnejše. Pri n = 12 se gruče pojavijo pri k ≈ 14–16, a na krivuljah tam ni nenadnega preloma.</span><span data-en>Gap curves for all n = 12 instances with M ≤ 40. The bottleneck always lies in the first third of the sweep, when the prohibitions start to dominate over mixing. With fewer solutions it becomes deeper and slightly earlier. For n = 12 clusters appear at k ≈ 14–16, but the curves show no sudden break there.</span></p>
+<img src="data:image/png;base64,%%FIG2%%" alt="T90 against 1/gap squared">
+<p><span data-sl>Pri linearnem urniku velja T90 ≈ 7/Δ²<sub>min</sub>, kot napoveduje adiabatni izrek. Prilagojen urnik porabi čas tam, kjer je vrzel majhna, zato potrebuje bistveno manj (prazni znaki).</span><span data-en>With a linear schedule T90 ≈ 7/Δ²<sub>min</sub>, as the adiabatic theorem predicts. The adapted schedule spends its time where the gap is small and therefore needs much less (open markers).</span></p>
+</div>
+
+<h2>3 · <span data-sl>Primerjava cen</span><span data-en>Cost comparison</span></h2>
+<div class="panel">
+<img src="data:image/png;base64,%%FIG3%%" alt="cost against N/M">
+<div class="tb">%%TAB%%</div>
+<p class="note"><span data-sl><b>Razlaga in omejitve.</b> (1) Majhni sistemi: n = 12 je največ, kar lahko simuliramo natančno (5 775 stanj); trend z n zato ni zanesljiv. (2) Prilagojen urnik uporablja krivuljo vrzeli, ki smo jo izračunali z diagonalizacijo. Za velike primere tega ne znamo poceni, zato je ta rezultat <i>zgornja meja</i> tega, kar adiabatni pristop zmore. (3) Čas kvantnega sistema in število klasičnih predlogov sta primerljiva le po redu velikosti. (4) Groverjeva meja (π/4)√(N/M) velja za nestrukturirano iskanje. Prilagojeno ohlajanje je od nje oddaljeno približno za faktor 2, kar se sklada z znanim rezultatom Rolanda in Cerfa (2002) za lokalno adiabatno iskanje.</span><span data-en><b>Interpretation and limits.</b> (1) Small systems: n = 12 is the largest we can simulate exactly (5,775 states), so the trend in n is not reliable. (2) The adapted schedule uses the gap curve we computed by diagonalization. For large instances we cannot do this cheaply, so this result is an <i>upper bound</i> on what the adiabatic approach can achieve. (3) Quantum time and the number of classical proposals are comparable only in order of magnitude. (4) The Grover bound (π/4)√(N/M) holds for unstructured search. Adapted annealing stays within about a factor of 2 of it, in line with the known result of Roland and Cerf (2002) for local adiabatic search.</span></p>
+</div>
+
+<h2><span data-sl>Sklep celotne serije</span><span data-en>Conclusion of the series</span></h2>
+<div class="panel"><ul>
+<li><span data-sl><b>Gruče</b> (menjave): prostor ostane povezan skoraj do meje rešljivosti; prag k ≈ n/2 ni prag prostora rešitev.</span><span data-en><b>Clusters</b> (swaps): the space stays connected almost to the satisfiability edge; k ≈ n/2 is not a threshold of the solution space.</span></li>
+<li><span data-sl><b>Verige Markova</b>: mešanje se strmo upočasni tik pred mejo; kvantni sprehod da do 7-kratno prednost v povezanem prostoru, ob gručah pa je izgubi.</span><span data-en><b>Markov chains</b>: mixing slows sharply just before the edge; the quantum walk gives up to a 7-fold advantage in the connected space and loses it at the clusters.</span></li>
+<li><span data-sl><b>Adiabatno ohlajanje</b>: vrzel določa število rešitev, ne gruče. Linearni urnik ni boljši od klasičnega ohlajanja. Prilagojen urnik se približa Groverjevi meji, a zahteva poznavanje vrzeli.</span><span data-en><b>Adiabatic annealing</b>: the gap is set by the number of solutions, not by clusters. A linear schedule is no better than classical annealing. An adapted schedule approaches the Grover bound but requires knowing the gap.</span></li>
+<li><span data-sl>Nobena meritev ne kaže na več kot kvadratno kvantno prednost, kar se sklada s pričakovanjem, da NP ⊄ BQP.</span><span data-en>No measurement indicates more than a quadratic quantum advantage, consistent with the expectation that NP ⊄ BQP.</span></li>
+</ul></div>
+
+<h2><span data-sl>Ponovitev</span><span data-en>Reproduce</span></h2>
+<div class="panel">
+<pre>gcc -O2 -o dumpF ../markov/dumpF.c
+python3 adiabatno.py ./dumpF adiabatno.json          # T90, cost, classical annealing
+python3 gap_post.py ./dumpF adiabatno.json adiabatno_gap.json   # gap curves (M <= 40)
+python3 lokalni_urnik.py ./dumpF adiabatno_gap.json lokalni.json # adapted schedule
+python3 build_adiabatno.py .                          # this page</pre>
+<p class="small"><span data-sl>Avtorja: Marko Valant in Claude (Anthropic).</span><span data-en>Authors: Marko Valant and Claude (Anthropic).</span></p>
+</div>
+</div>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search).get("lang"), s=null;
+  try{ s=localStorage.getItem("lang"); }catch(e){}
+  function set(l){ document.documentElement.lang=l; document.getElementById("bsl").className=l==="sl"?"on":""; document.getElementById("ben").className=l==="en"?"on":""; try{ localStorage.setItem("lang",l); }catch(e){} }
+  set(p==="en"||p==="sl"?p:(s||"sl"));
+  document.getElementById("bsl").onclick=function(){set("sl")}; document.getElementById("ben").onclick=function(){set("en")};
+})();
+</script>
+</body></html>
